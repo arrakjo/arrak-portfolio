@@ -1,13 +1,24 @@
 // Content for the "Selected work" section on the home page.
 // Links go to Pipedrive's public help-centre article for each feature.
+// Highlights with `media` render as case-study rows; the rest as cards.
+
+export type HighlightMedia = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  // Height to keep from the top of the image, in source pixels. Trims
+  // anything at the bottom edge (e.g. a browser status bar in a recording).
+  cropHeight?: number;
+};
 
 export type Highlight = {
   tag: string;
-  years: string;
   role: string;
   title: string;
   summary: string;
   link: { href: string; label: string };
+  media?: HighlightMedia;
 };
 
 export type SideProject = {
@@ -22,7 +33,6 @@ export type SideProject = {
 export const highlights: Highlight[] = [
   {
     tag: "Projects",
-    years: "2026",
     role: "Feature lead",
     title: "Gantt timeline for Projects",
     summary:
@@ -31,10 +41,15 @@ export const highlights: Highlight[] = [
       href: "https://support.pipedrive.com/en/article/projects-tasks-and-subtasks#use-the-gantt-view-for-timeline-planning",
       label: "Gantt view",
     },
+    media: {
+      src: "https://eu-central-1.graphassets.com/AvcERQJfuQROEUI5hY2lcz/cmx3sorhf9kvo07unxcxkb8ku",
+      width: 900,
+      height: 305,
+      alt: "Gantt view in Pipedrive Projects: a task bar is dragged to a new length while a tooltip shows its updated dates.",
+    },
   },
   {
     tag: "Deals",
-    years: "2024 – 2025",
     role: "Project lead, frontend owner",
     title: "Pipeline board rebuild",
     summary:
@@ -43,10 +58,16 @@ export const highlights: Highlight[] = [
       href: "https://support.pipedrive.com/en/article/pipeline-view",
       label: "Pipeline view",
     },
+    media: {
+      src: "https://eu-central-1.graphassets.com/AvcERQJfuQROEUI5hY2lcz/cmx3sorkk9j5r07ur2qbszpp6",
+      width: 900,
+      height: 512,
+      cropHeight: 488,
+      alt: "Pipedrive pipeline board: a deal card is dragged from the Qualified stage to First call.",
+    },
   },
   {
     tag: "Leads & Deals",
-    years: "2024",
     role: "Front and back end",
     title: "Lead Source",
     summary:
@@ -58,7 +79,6 @@ export const highlights: Highlight[] = [
   },
   {
     tag: "Deals & Contacts",
-    years: "2023",
     role: "Implementation lead",
     title: "Note limits",
     summary:
