@@ -1,7 +1,102 @@
 @import "tailwindcss";
 
-html {
-  scroll-behavior: smooth;
+/*
+ * Design tokens. Components use these names only (bg-ink, text-cream,
+ * text-title, font-medium, ...); no arbitrary hex values.
+ */
+@theme {
+  /* Colour */
+  --color-ink: #17191a;
+  --color-ink-deep: #111111;
+  --color-cream: #fffaea;
+  --color-muted: #656565; /* secondary text on cream, 5.6:1 */
+  --color-accent: #94d2bd; /* focus ring and selection on ink */
+  --color-accent-deep: #2f7d6a; /* focus ring on cream, 4.7:1 */
+
+  /* Type scale: the only sizes used on the site */
+  --text-*: initial;
+  --text-label: 0.75rem; /* 12px, uppercase mono labels */
+  --text-label--line-height: 1rem;
+  --text-label--letter-spacing: 0.08em;
+  --text-small: 0.875rem; /* 14px, nav, buttons, meta */
+  --text-small--line-height: 1.5;
+  --text-body: 1rem; /* 16px */
+  --text-body--line-height: 1.6;
+  --text-lead: 1.125rem; /* 18px, intro paragraphs */
+  --text-lead--line-height: 1.6;
+  --text-title: 1.5rem; /* 24px, card and entry titles */
+  --text-title--line-height: 1.3;
+  --text-heading: clamp(2rem, 1.4rem + 2.4vw, 3rem); /* 32-48px */
+  --text-heading--line-height: 1.1;
+  --text-display: clamp(3.5rem, 11vw, 12rem);
+  --text-display--line-height: 0.9;
+
+  /* Weights: three, site-wide */
+  --font-weight-*: initial;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+}
+
+/* next/font sets --font-bricolage on the app wrapper (pages/_app.tsx). */
+@theme inline {
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    /* Keep anchored sections clear of the fixed header. */
+    scroll-padding-top: 4rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-cream);
+  }
+
+  /* One focus ring for every link and button. Light sections swap the
+     ring colour via --ring so it keeps 3:1 against both backgrounds. */
+  :where(a, button, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring, var(--color-accent));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+}
+
+/* Section surfaces */
+@utility surface-dark {
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+  --ring: var(--color-accent);
+}
+
+@utility surface-light {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  --ring: var(--color-accent-deep);
+}
+
+/* Shared page container: one max width, one gutter, one left edge. */
+@utility page-container {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+
+  @variant md {
+    padding-inline: 2.5rem;
+  }
 }
 
 .timeline-bar {
@@ -24,46 +119,18 @@ html {
   }
 }
 
-/* width */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
-/* Track */
 ::-webkit-scrollbar-track {
-  background: #fffaea;
+  background: var(--color-cream);
 }
 
-/* Handle */
 ::-webkit-scrollbar-thumb {
-  background: #666;
+  background: var(--color-muted);
 }
 
-/* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-  background: #777;
-}
-
-::selection {
-  background: #94d2bd; /* WebKit/Blink Browsers */
-}
-::-moz-selection {
-  background: #94d2bd; /* Gecko Browsers */
-}
-
-.animoSpinner1 {
-  border: 4px solid rgba(0, 0, 0, 0.1);
-  border-left-color: #f1f1f1;
-  border-radius: 50%;
-  width: 30px;
-  height: 30px;
-  animation: spinner1 1.3s linear infinite;
-}
-@keyframes spinner1 {
-  0% {
-    transform: rotate(0);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
+  background: var(--color-ink);
 }

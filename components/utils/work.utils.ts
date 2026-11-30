@@ -34,7 +34,7 @@ export const highlights: Highlight[] = [
   },
   {
     tag: "Deals",
-    years: "2024 - 2025",
+    years: "2024 – 2025",
     role: "Project lead, frontend owner",
     title: "Pipeline board rebuild",
     summary:
@@ -72,7 +72,7 @@ export const highlights: Highlight[] = [
 
 export const sideProject: SideProject = {
   tag: "Side project",
-  years: "2025 - present",
+  years: "2025 – present",
   role: "Solo, full stack",
   title: "Community platform for a live streamer",
   summary:

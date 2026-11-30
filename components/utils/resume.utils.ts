@@ -1,5 +1,5 @@
-// Set to the PDF's path in /public (e.g. "/Joosep-Arrak-Resume.pdf") once the
-// resume is final. Until then every resume button links to LinkedIn.
-export const RESUME_PDF_URL: string | null = null;
+// Resume PDF hosted on Hygraph. Set to null to fall back to LinkedIn.
+export const RESUME_PDF_URL: string | null =
+  "https://eu-central-1.graphassets.com/AvcERQJfuQROEUI5hY2lcz/cmx3rlpyd6w4m07utuevhsz4n";
 
 export const LINKEDIN_URL = "https://linkedin.com/in/jooseparrak";

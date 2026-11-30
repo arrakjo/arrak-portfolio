@@ -2,18 +2,16 @@ import { Bricolage_Grotesque } from "next/font/google";
 import type { AppProps } from "next/app";
 import "../styles/globals.css";
 
-const bricolage = Bricolage_Grotesque({ subsets: ["latin"] });
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-bricolage",
+});
 
 function MyApp({ Component, pageProps }: AppProps) {
   return (
-    <>
-      <style jsx global>{`
-        html {
-          font-family: ${bricolage.style.fontFamily};
-        }
-      `}</style>
+    <div className={`${bricolage.variable} font-sans antialiased`}>
       <Component {...pageProps} />
-    </>
+    </div>
   );
 }
 
