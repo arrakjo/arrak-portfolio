@@ -53,7 +53,7 @@ export const highlights: Highlight[] = [
     role: "Project lead, frontend owner",
     title: "Pipeline board rebuild",
     summary:
-      "Owned the frontend of the core deals view and led the project that made the board customizable. Merged two board implementations into one, made large boards fast and modern.",
+      "Owned the frontend of the core deals view and led the project that made the board customizable. Merged two board implementations into one, made large boards fast and modern, and mentored a junior engineer through the project.",
     link: {
       href: "https://support.pipedrive.com/en/article/pipeline-view",
       label: "Pipeline view",
@@ -71,7 +71,7 @@ export const highlights: Highlight[] = [
     role: "Front and back end",
     title: "Lead Source",
     summary:
-      "Added source tracking to leads and deals across many services, so teams can see where every deal came from.",
+      "Added source tracking to leads and deals across many services, so teams can see where every lead and deal came from.",
     link: {
       href: "https://support.pipedrive.com/en/article/lead-source-deals",
       label: "Lead source",

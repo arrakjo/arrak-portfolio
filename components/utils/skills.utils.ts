@@ -16,6 +16,9 @@ export const skills: SkillGroup[] = [
       "Prisma",
       "Tailwind CSS",
       "CSS-in-JS",
+      "Jest",
+      "React Testing Library",
+      "Storybook",
       "PHP",
     ],
   },
@@ -27,6 +30,7 @@ export const skills: SkillGroup[] = [
     title: "Practice",
     items: [
       "Performance",
+      "Design systems",
       "Realtime / WebSockets",
       "Feature flags",
       "A/B experiments",

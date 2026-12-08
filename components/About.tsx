@@ -2,8 +2,13 @@ import Image from "next/image";
 import ResumeButton from "./ResumeButton";
 import Section from "./Section";
 
-const PHOTO_ALT =
-  "Joosep Arrak singing into a microphone while playing an acoustic guitar, in black and white";
+// Source is 1502x1446; `sizes` lets the browser pick a 2x file on retina.
+const PHOTO = {
+  src: "https://eu-central-1.graphassets.com/AvcERQJfuQROEUI5hY2lcz/cmvux40ce1lh607ticmky4ojh",
+  alt: "Joosep Arrak smiling outdoors, with green hills and a lake behind him",
+  width: 1502,
+  height: 1446,
+};
 
 export default function About() {
   return (
@@ -37,11 +42,10 @@ export default function About() {
 
           {/* Round crop, only on smaller screens */}
           <Image
-            src="https://ik.imagekit.io/c0wz4am8etl/Arrak_Portfolio/Live_alt.png"
-            alt={PHOTO_ALT}
-            width={154}
-            height={154}
-            className="mt-10 lg:hidden"
+            {...PHOTO}
+            alt={PHOTO.alt}
+            sizes="154px"
+            className="mt-10 size-[154px] rounded-full object-cover lg:hidden"
           />
 
           <ResumeButton className="mt-10 md:mt-14" />
@@ -50,11 +54,10 @@ export default function About() {
         {/* Full photo, only on larger screens */}
         <div className="hidden lg:flex justify-center">
           <Image
-            src="https://ik.imagekit.io/c0wz4am8etl/Arrak_Portfolio/Live.jpg"
-            alt={PHOTO_ALT}
-            width={387}
-            height={580}
+            {...PHOTO}
+            alt={PHOTO.alt}
             sizes="387px"
+            className="w-[387px] h-auto"
           />
         </div>
       </div>
